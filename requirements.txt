@@ -1,0 +1,7 @@
+inquirerpy==0.3.4
+pfzy==0.3.4
+prompt_toolkit==3.0.52
+Pygments==2.19.2
+regex==2025.10.23
+six==1.17.0
+wcwidth==0.2.14

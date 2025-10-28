@@ -1,5 +1,5 @@
 from InquirerPy import inquirer
-
+from md_generator import generate_md
 
 def get_project_info():
     project_title = inquirer.text(
@@ -47,6 +47,10 @@ def main():
     print("\n Collected project info:")
     for key, value in project_info.items():
         print(f"{key.capitalize()}: {value}")
+
+    md_preview = generate_md(project_info)
+    print("\n Markdown Preview:\n")
+    print(md_preview)
 
 
 if __name__ == "__main__":
