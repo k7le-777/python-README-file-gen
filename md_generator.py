@@ -1,6 +1,6 @@
 def generate_md(data):
-    
     markdown = f"# {data['title']}\n\n"
+
     markdown += f"## Description\n{data['description']}\n\n"
     markdown += "## Installation\n"
     markdown += f"{data['installation']}\n\n"
