@@ -44,13 +44,14 @@ def get_project_info():
 def main():
     print("You are creating a README with Python!\n:")
     project_info = get_project_info()
-    print("\n Collected project info:")
-    for key, value in project_info.items():
-        print(f"{key.capitalize()}: {value}")
 
-    md_preview = generate_md(project_info)
-    print("\n Markdown Preview:\n")
-    print(md_preview)
+    markdown_content = generate_md(project_info)
+
+    with open("README.md", "w") as readme_file:
+        readme_file.write(markdown_content)
+
+    print("\nREADME.md has been generated successfully!")
+
 
 
 if __name__ == "__main__":
