@@ -5,11 +5,13 @@ A command-line Python tool that interactively generates professional `README.md`
 
 ## Features
 
-- Interactive CLI prompts for project details
-- Dropdown license selection
-- Generates a well-formatted README in Markdown
-- Uses classes and modular design
-- Fully virtual environment supported
+
+- Interactive CLI prompts using **InquirerPy**
+- Auto-generates a structured `README.md` file
+- Includes license badge support (MIT, BSD, GPLv3, Apache)
+- Error-handling for empty inputs
+- Confirmation before writing files
+- Simple modular design (separation between logic and markdown generation)
 
 ---
 
@@ -41,7 +43,19 @@ python main.py
 ```
 
 ## Example Output
-After answering prompts, a README.md file will be generated with your project details.
+
+After answering the prompts, a `README.md` will be created with your details.
+
+**Example:**
+
+```bash
+? What is your project title? my-cool-app
+? Provide a short description: This app does cool things.
+? Enter usage information: python app.py
+? Choose a license: MIT
+...
+README.md has been generated successfully!
+
 
 ## Technologies Used
 - Python 3.10+
