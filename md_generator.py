@@ -11,30 +11,36 @@ def generate_md(data):
     badge = license_badges.get(data['license'], "")
     markdown += f"{badge}\n\n" if badge else ""
 
+    markdown = ""
+    if badge:
+        markdown += f"{badge}\n\n"
+
     markdown += f"# {data['title']}\n\n"
-
-    toc = ["- [Description](#description)"]
-    if data.get("installation", "").strip():
-        toc.append("- [Installation](#installation)")
-    if data.get("usage", "").strip():
-        toc.append("- [Usage](#usage)")
-    toc.extend(["- [License](#license)", "- [Author](#author)", "- [Contact](#contact)"])
-    markdown += "## Table of Contents\n" + "\n".join(toc) + "\n\n"
-
-    # Sections
     markdown += f"## Description\n{data['description']}\n\n"
-    if data.get("installation", "").strip():
-        markdown += f"## Installation\n```\n{data['installation']}\n```\n\n"
-    if data.get("usage", "").strip():
-        markdown += f"## Usage\n```\n{data['usage']}\n```\n\n"
+
+    toc_sections = []
+    toc_sections = []
+    if data.get("installation"): toc_sections.append("- [Installation](#installation)")
+    if data.get("usage"): toc_sections.append("- [Usage](#usage)")
+    toc_sections += ["- [License](#license)", "- [Author](#author)", "- [Contact](#contact)"]
+    
+    markdown += "## Table of Contents\n" + "\n".join(toc_sections) + "\n\n"
+
+    if data.get("installation"):
+        markdown += f"## Installation\n```bash\n{data['installation']}\n```\n\n"
+
+    if data.get("usage"):
+        markdown += f"## Usage\n```bash\n{data['usage']}\n```\n\n"
+
     markdown += f"## License\n{data['license']}\n\n"
+
     markdown += f"## Author\n{data['author']}\n\n"
 
-    contact = data.get("contact", "").strip()
-    if "github.com" in contact.lower() and "|" in contact:
-        email, github = map(str.strip, contact.split("|"))
-        markdown += f"## Contact\n- Email: {email}\n- GitHub: [{github}]({github})\n"
+    contact = data["contact"]
+    if "|" in contact:
+        email, github = [part.strip() for part in contact.split("|", 1)]
+        markdown += f"## Contact\n- **Email:** {email}\n- **GitHub:** [{github}]({github})\n"
     else:
-        markdown += f"## Contact\n{contact}\n"
+        markdown += f"## Contact\n- **Email:** {contact}\n"
 
     return markdown
